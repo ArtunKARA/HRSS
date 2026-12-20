@@ -1,0 +1,13 @@
+mode,drive,changed,miss,unit_miss,at_or_below_main_cut
+optimized,BHL,460,320,111,241
+optimized,BHR,484,257,145,151
+optimized,BLO,461,395,220,353
+optimized,BRU,336,176,138,154
+optimized,HL,664,315,18,244
+optimized,HR,652,250,24,215
+standard,BHL,426,286,200,268
+standard,BHR,353,159,87,118
+standard,BLO,475,316,177,257
+standard,BRU,397,222,152,101
+standard,HL,676,207,13,95
+standard,HR,651,215,8,94

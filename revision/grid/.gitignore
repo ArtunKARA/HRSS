@@ -1,0 +1,17 @@
+/reproduced/
+/cache/
+/context/
+/validation/
+__pycache__/
+/primary/*.npz
+/resume/*.npz
+/episodes/*.npz
+/transition/*.npz
+/corroborated/*.npz
+/dominant/*.npz
+/turn/*.npz
+/parallel/*.npz
+/debounce/*.npz
+/moderate/*.npz
+/reproduced2/
+/reproduced-*/

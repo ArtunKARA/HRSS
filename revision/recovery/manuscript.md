@@ -1,0 +1,5 @@
+# Supplemental analysis of false alarms and voltage recall
+
+The pre-specified primary detector exceeded 1% false positives in two of 46 overlapping evaluations. The first pre-specified fallback reduced pooled false positives from 176 to 150 across the main five-fold evaluations. Recorded split-level false positive rates peaked at 20/2279. Pooled power recall was 427/508 in standard mode and 400/447 in optimized mode. Confirmation introduced a cost of 27 fewer true positive samples overall, including three power samples in optimized mode.
+
+In a paired replay with 540 loaded-start perturbations, system alarms covered 4021/8476 changed high-power voltage samples versus 3475/8476 previously. A more sensitive alternative covered 5942/8476 samples but violated the false positive limit in 23 evaluations. No variant achieved all objectives. Post-intervention alarms increased from 835/6480 to 876/6480 samples with the fallback. The rule comparison used new perturbations on previously studied cycles. Independent validation on new operating cycles remains necessary.

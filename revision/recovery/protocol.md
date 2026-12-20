@@ -1,0 +1,7 @@
+# Karar öncesi deney kaydı
+
+Başlangıç 12d4ac6 içindeki strict. Aynı 46 ayırma, aynı eğitim ve doğrulama döngüleri. Yalnız son sıralı ayrımın doğrulama kısmında adayların geliştirme tablosu çıkarıldı. selection/validation.csv son tablodur. Önceki doğrulama çalışmaları development, validation ve final_dev altında durur. BLO ve BHL sütunları yalnız ek dedektörü ölçer. prev_fp ve fp tüm sistemin doğrulama yanlış pozitifleridir.
+
+Birincil kural parallel. Temiz doğrulamada ek alarm vermeyen ve her iki modda kayıtlı doğrulama FP sayısını düşüren seçenekler içinde iki sürücünün dört oranının ortalaması en yüksek olanı seçildi. no_reset eşitliğinde toparlanmayı destekleyen kural tercih edildi. Eğer herhangi bir ayrımda FPR en az %1, herhangi bir ana beş kat birleşiminde güç recall en fazla %80 veya ana birleşimde yanlış alarm sayısı azalmadıysa önceden tanımlanan daha sıkı alternatifler sustained, corroborated, limited ve delay_only sırasıyla ayrıca incelenecek. Test sonuçlarına göre kurallara ayar yapılmayacak. Bu alternatifler bağımsız doğrulama sayılmaz.
+
+Yeni tohum 582097 artı parça sırası. Önceki 375811 ile aynı üretim protokolü ve aynı son blok döngülerinde yeni çekilişler. Güç >=1000, yenilemede başlangıç, 32 satır, basamaklara yuvarlanmış %3 Gaussian sapma. Yalnız değişmiş ve yüksek güçte kalan satırlardaki sistem alarmı sayılır. Satır recall hedefi her modda ve sürücüde >%70. Eşlenmiş temiz kontrol, ilk 12 toparlanma satırı ve alarm başlangıcını bir örnek ertelemenin etkisi ayrıca raporlanır.

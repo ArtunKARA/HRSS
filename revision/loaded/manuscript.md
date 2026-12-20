@@ -1,0 +1,7 @@
+# Reviewer 3 supplement — voltage under load
+
+We fixed the decision rules before evaluating fresh perturbations. The primary rule exceeded the false-positive limit in one of 46 recorded evaluations (47/3066). We therefore report it alongside the pre-specified stricter alternative. With starts sampled independently of load, pooled recall on changed BLO/BHL voltage samples at recorded power ≥1000 increased from 277/776 to 312/776 with the stricter rule.
+
+In a subsequent stress test, we selected six distinct loaded starting refreshes per drive and cycle and retained the same rules. Across 540 interventions on 45 previously studied cycles, the stricter rule detected 3481 of 8523 changed samples under load, compared with 2756 for the earlier detector. The denominator counts samples across interventions, which can overlap within cycles. Recall reached 30.14% for one-unit perturbations and 48.73% for larger perturbations. These estimates concern system alarms without point adjustment. They do not establish channel localization.
+
+The stricter rule retained pooled power recall of 84.06% and 90.16% and a maximum recorded split false-positive rate of 30/3066. Alarm persistence during the first twelve samples following targeted interventions rose from 10.76% to 11.16%. Neither the 70% sample recall objective nor improved recovery was demonstrated. Independent cycles are still required for external validation.

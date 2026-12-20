@@ -1,0 +1,29 @@
+{
+  "url": "https://www.kaggle.com/api/v1/datasets/download/init-owl/high-storage-system-data-for-energy-optimization",
+  "files": [
+    [
+      "HRSS_anomalous_optimized.csv",
+      1638517,
+      "5c2b002b48bb41d029e08b29abc3ab4a46ff52cf986614a66d03a750eb321359",
+      "HRSS_anomalous_optimized.csv"
+    ],
+    [
+      "HRSS_anomalous_standard.csv",
+      1939822,
+      "1426bf16d4aa9d5987f414af2a21bf9c59c03fb8c63934e493bf93e63fdc13f6",
+      "HRSS_anomalous_standard.csv"
+    ],
+    [
+      "HRSS_normal_optimized.csv",
+      1770780,
+      "89bdef41fc7080a18ee8092a691ac5d094a287b70b5766f2529a4e1072bb0707",
+      "HRSS_normal_optimized.csv"
+    ],
+    [
+      "HRSS_normal_standard.csv",
+      2114036,
+      "b91284c930b119cf7780b490da1a2e0126d5d3dee86ea2c070c2e7ab804afbdf",
+      "HRSS_normal_standard.csv"
+    ]
+  ]
+}

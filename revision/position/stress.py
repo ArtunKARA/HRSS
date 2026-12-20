@@ -1,0 +1,88 @@
+"""Independent perturbations of held-out normal cycles, with matched controls."""
+from monitor import alerts
+from budget import *
+from rail import fit as original,plan
+
+
+def trials(n,groups,scale,rng):
+    for group in groups:
+        x=n["x"][n["g"]==group].astype(float)
+        t=n["t"][n["g"]==group]
+        for j in range(18):
+            if j%3==1:
+                continue
+            start=rng.integers(12,len(t)-44)
+            duration=32
+            take=slice(start,start+duration)
+            changes=np.any(x[take]!=x[start-1:start+duration-1],axis=1)
+            innovations=rng.normal(size=duration)
+            index=np.maximum.accumulate(np.arange(duration)*changes)
+            direction=rng.choice([-1,1])
+            for amplitude in (.03,.15):
+                for kind,noise in [("iid",innovations),("synchronous",innovations[index]),
+                                   ("offset",np.full(duration,direction))]:
+                    z=x.copy()
+                    z[take,j]+=np.round(noise*amplitude*scale[j])
+                    yield (group,j,start,duration,amplitude,kind),z,t
+
+
+def run(out):
+    out.mkdir(exist_ok=False)
+    rows=[]
+    for mode in MODES:
+        a,n=read(mode),normal(mode)
+        name,tr,va,te=next(plan(a))
+        groups=np.unique(a["g"][tr])
+        ref=np.isin(n["g"],groups)
+        test=np.unique(a["g"][te])
+        assert not set(groups)&set(test)
+        tau=tolerance(n["x"][ref],n["t"][ref],n["g"][ref])
+        tree=cKDTree(phase(n["x"][ref],n["t"][ref]))
+        scale=np.maximum(1,np.ptp(np.percentile(n["x"][ref],[1,99],axis=0),axis=0))
+        models=[original(n,groups),fit(n,groups)]+[fit(n,groups,s,2) for s in SEEDS]
+        cached=np.load(ROOT/"joint/budget"/f"{mode}_block4.npz")
+        limit=cached["limit"].item()
+        clean=cached["clean"]
+        controls=(cached["motion"]|(cached["power"]>=limit))[len(va)+len(te):][:len(clean)]
+        base=np.load(ROOT/"position/confirmed"/f"{mode}_block4.npz")["p"][len(va)+len(te):]
+        rng=np.random.default_rng(2937+len(groups))
+        for chunk in np.array_split(test,4):
+            cases=list(trials(n,chunk,scale,rng))
+            x=np.vstack([z for _,z,t in cases])
+            ids=np.concatenate([np.full(len(t),i) for i,(_,z,t) in enumerate(cases)])
+            times=np.concatenate([t for _,z,t in cases])
+            scores=[predict(x,ids,support,m) for support,m,_,_ in models]
+            bag=combine(scores[2:],ids).max(1)
+            e=confidence((combine(scores[:2],ids).max(1)+bag)/2,bag,ids)
+            dist,stall=detect(tree,x,times,ids)
+            motion=prior((np.minimum(dist,prior(dist,ids))>100*tau)|stall,ids)
+            motion[np.r_[True,ids[1:]!=ids[:-1]]]=False
+            old=motion|(e>=limit)
+            sensor,carry=alerts(x,ids,e,limit)
+            p=old|sensor|carry
+            offset=0
+            for (group,j,start,length,amp,kind),z,t in cases:
+                k=n["g"][clean]==group
+                # Check no changes before intervention.
+                np.testing.assert_array_equal(p[offset:offset+start],base[k][:start])
+                np.testing.assert_array_equal(old[offset:offset+start],controls[k][:start])
+                w=slice(offset+start,offset+start+length)
+                u=slice(start,start+length)
+                delta=z[u,j]!=n["x"][clean[k],j][u]
+                rows.append(dict(mode=mode,group=group,channel=j,kind=kind,amp=amp,start=start,
+                                 family="position" if j%3==0 else "voltage",duration=length,
+                                 changed=sum(delta),hits=sum(p[w]&delta),before=sum(old[w]&delta),
+                                 control=sum(base[k][u]&delta)))
+                offset+=len(z)
+    df=pd.DataFrame(rows)
+    df.to_csv(out/"cases.csv",index=False)
+    b=df.groupby(["mode","family","kind","amp"])[["changed","hits","before","control"]].sum()
+    b["recall"]=b.hits/b.changed
+    b["old_recall"]=b.before/b.changed
+    b["control_rate"]=b.control/b.changed
+    b.to_csv(out/"summary.csv")
+    print(b[["recall","old_recall","control_rate"]].round(3))
+
+
+if __name__=="__main__":
+    run(Path(sys.argv[1]))

@@ -1,0 +1,20 @@
+{
+  "standard": {
+    "sha256": "ec67b9d506f03c78920ef455088739623d25ebb56feb4ca0526770052a85401d",
+    "rows": 23645,
+    "positives": 5670,
+    "groups": 106,
+    "fractional": 1288,
+    "fractional_positive": 1233,
+    "sha256_lf": "0d69fa663ec9d2966588b06dd2164dac6432ceec3e22983d81aa4ab015562aa4"
+  },
+  "optimized": {
+    "sha256": "946734af791f15599b2e4721ee7f2dbcee76a711401c92636b7429b3d1e5ae86",
+    "rows": 19634,
+    "positives": 4517,
+    "groups": 111,
+    "fractional": 1329,
+    "fractional_positive": 1259,
+    "sha256_lf": "3d89abb6910c214bd28613b98acf9964e6f38a347049425c9371032f44a9b533"
+  }
+}

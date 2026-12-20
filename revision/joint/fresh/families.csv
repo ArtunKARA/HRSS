@@ -1,0 +1,15 @@
+mode,protocol,kind,pos,tp,fp,neg
+optimized,fresh,Weg,423,223,6,1894
+optimized,fresh,identical,0,0,0,581
+optimized,fresh,longer,1449,1388,4,1726
+optimized,fresh,multi,587,491,30,4978
+optimized,fresh,power,447,402,28,2620
+optimized,fresh,shorter,1521,1079,2,2646
+optimized,fresh,voltage,90,32,1,672
+standard,fresh,Weg,328,112,2,2608
+standard,fresh,identical,0,0,0,484
+standard,fresh,longer,2347,2290,0,1664
+standard,fresh,multi,400,361,18,4977
+standard,fresh,power,508,414,30,3406
+standard,fresh,shorter,1968,1640,4,3488
+standard,fresh,voltage,119,71,5,1348

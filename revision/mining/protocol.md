@@ -1,0 +1,9 @@
+# Önceden belirlenmiş maliyet ve zor negatif deneyi
+
+Başlangıç dc047b2. İlk dört seçenek aynı eğitim örnekleri, başlangıç ağırlıkları, minibatch sırası ve güncelleme sayısıyla karşılaştırılacak. plain standart kayıp, cost ek yanlış alarm cezası, mine eğitim içinden yüksek puanlı normal örneklerin tekrar gösterimi, both iki yaklaşımın bileşimi. drive her sürücüye özel, speed optimize modun hızlı BHL hareketine özel ek eğitim yapar. Bu altı seçenekte aynı karar eşiği uygulanır. Eğitim kolları ve seçim kuralları test puanlamasından önce sabitlenmiştir.
+
+Birincil işletim adayı calibrated. Son blok doğrulamasında her iki modda sustained FP sayısını geçmeyen ve temiz doğrulamada ek alarm üretmeyen seçenekler içinde yük altındaki dört alt grubun ortalama recall değeriyle seçildi. Daha seçici karşılaştırmalar önceden sırasıyla double, specialist, screen, strict, narrow, agreement olarak belirlendi. Bütün seçenekler raporlanacak. Sınama sonuçlarına göre yeniden ayar yapılmayacak.
+
+Sınama protokolü neural ile aynı. İki seri için tohumlar 167029 ve 296131, dört parçanın sıra numarası ayrıca eklenir. Önceki seri ile önceki referansların sonuçları karşılaştırılır. Asıl değerlendirme yeni seride yapılır. Satır bazında sistem alarmı, güç >=1000, gerçekten değişen gerilim, hareket başlangıcında yük şartı, ölçüm basamaklarına yuvarlama, %3 gürültü ve 32 satır korunur. Dört mod-sürücü recall oranı ayrı ayrı >%70, her modun ana birleşik güç recall değeri >%80, 46 ayrımın her birinde hem kayıtlı hem temiz yanlış alarm <%1. Son blok ve toparlanma satırları ayrıca değerlendirilecek.
+
+Doğrulamada 41994 serisi kullanıldı. Sentetik doğrulama yalnız ek bileşenlerin başarısını, kayıtlı doğrulama bütün sistemi ölçer. Aynı döngüler önceki çalışmalarda da kullanıldığı için yeni çekilişler bağımsız saha deneyi sayılamaz.

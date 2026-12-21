@@ -1,0 +1,5 @@
+## Reviewer 3 — operating-point sensitivity
+
+We compared 24 fixed operating rules using grouped replay and two archived synthetic intervention draws. The primary validation-selected rule detected 4,769/8,381 and 4,990/8,577 changed high-power voltage rows. Its false-positive rate exceeded 1% in two of 46 overlapping splits (32/3,041 and 34/3,066). Hierarchical pooling of empirical thresholds increased second-draw recall from 58.34% to 61.42% relative to a common threshold but did not reduce the number of violations.
+
+Removing the trust condition while retaining repeated or strong evidence yielded 4,522/8,577 detections versus 4,483/8,577 with both conditions. This secondary comparison remained below 1% on both labeled negatives and paired clean controls across all splits. Pooled five-fold power recall was 86.02% and 89.49%, although nine of 44 evaluable splits did not exceed 80%. No rule met all targets. These results describe system alerts under simulated perturbations. Reuse of the same underlying cycles limits claims of external generalization.

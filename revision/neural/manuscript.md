@@ -1,0 +1,7 @@
+# Causal TCN and GRU comparison
+
+We fitted a separate temporal convolutional network and a unidirectional gated recurrent unit for each of 46 partitions. Each network consumed up to ten system updates ending at the current observation. A regression branch used position and power measurements to estimate voltage. The classification branch incorporated the observed voltage and the regression residual. The primary operating point was fixed on validation data before evaluating the paired perturbations.
+
+On fresh high-load voltage perturbations, the primary combination detected 4951/8595 changed samples (57.60%). Recorded false-positive rates reached 1.34%, exceeding the 1% threshold in four partitions. A more sensitive operating point detected 6060/8595 samples (70.51%) but exceeded the false-positive threshold in 43 partitions. It reached 77.47% and 71.85% for standard BLO and BHL versus 65.08% and 66.55% in optimized mode.
+
+A pre-specified conservative combination retained pooled power recall of 84.06% and 89.49%, with a maximum recorded false-positive rate of 20/2279. It detected 4131 changed samples compared with 4099 for the previous conservative detector. Alarms on the matched clean samples increased from 47 to 59. After subtracting the change in matched control alarm rates, the paired cycle-bootstrap interval for the difference included zero. No operating point met all objectives. Perturbation draws were new, while the underlying cycles had been used in previous experiments. External validation remains necessary.

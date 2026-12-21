@@ -1,0 +1,5 @@
+# Paired evaluation of a voltage alarm veto
+
+The sensitive rule reproduced 5942/8476 detections (70.10%) on the original loaded voltage perturbations. On fresh perturbations of the same cycles it detected 5718/8355 changed high-load samples (68.44%). A veto can only remove alarms, so it could not reach 70% on this second series even with perfect retention of sensitive-rule hits.
+
+The primary filter exceeded the recorded 1% false-positive limit in three evaluations. The first pre-specified fallback reduced pooled false positives from 329 to 157 and met the limit in all 46 overlapping evaluations. Pooled power recall remained 84.06% and 89.49%. However, the fallback retained only 4014/8355 voltage hits. It detected three more samples than the earlier conservative rule while producing seven more pooled false positives. The paired cycle-bootstrap interval for the recall difference included zero. We therefore found no clear advantage over the conservative rule. New operating cycles are required for external validation.

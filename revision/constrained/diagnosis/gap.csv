@@ -1,0 +1,17 @@
+series,mode,drive,steps,n,strict,joint,cycle5,hybrid,gap
+old,optimized,BHL,one,459,128,135,176,268,133
+old,optimized,BHL,larger,1267,613,614,737,1018,404
+old,optimized,BLO,one,1032,390,410,507,606,196
+old,optimized,BLO,larger,1296,682,692,885,1002,310
+old,standard,BHL,one,909,369,378,408,560,182
+old,standard,BHL,larger,990,554,567,648,832,265
+old,standard,BLO,one,1094,522,540,595,751,211
+old,standard,BLO,larger,1334,827,850,1032,1180,330
+new,optimized,BHL,one,501,183,192,221,316,124
+new,optimized,BHL,larger,1240,682,707,798,1001,294
+new,optimized,BLO,one,1077,405,417,479,608,191
+new,optimized,BLO,larger,1310,724,735,944,1028,293
+new,standard,BHL,one,856,344,361,373,493,132
+new,standard,BHL,larger,1111,617,626,731,924,298
+new,standard,BLO,one,1157,524,554,597,787,233
+new,standard,BLO,larger,1325,874,891,1010,1155,264

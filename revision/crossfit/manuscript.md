@@ -1,0 +1,5 @@
+## Reviewer 3 — cross-fitted alarm confirmation
+
+We split training cycles into three internal groups. Each group received voltage estimates from a regressor fitted on the other two groups. A second classifier learned to detect altered voltage using these residuals and causal sensor histories. In the second archived intervention draw, adding the forecast increased recall from 62.28% to 62.60% at separately calibrated operating points. The paired cycle bootstrap interval for the difference included zero (−0.63 to +1.22 percentage points).
+
+The primary confirmation rule detected 4,940/8,577 changed high-power rows. It exceeded the 1% false-positive criterion in one of 46 overlapping splits (34/3,066). A prespecified secondary rule remained below 1% in every split on both labeled negatives and matched clean cycles. Its recall was 4,629/8,577 versus 4,522/8,577 for the previous conservative comparator. The 74.18% target was not met under the false-alarm constraint. Pooled power recall exceeded 80% in both modes, but nine of 44 evaluable splits fell short. These exploratory system-level comparisons reuse previously studied cycles and simulated interventions.

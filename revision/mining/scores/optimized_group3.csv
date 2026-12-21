@@ -1,0 +1,7 @@
+network,drive,fast,normal,positive_logit,mined,cut
+tcn,0,0,1181,146,146,0.0
+tcn,1,0,416,42,42,0.0
+tcn,1,1,679,92,92,0.0
+gru,0,0,1181,129,129,0.0
+gru,1,0,416,34,34,0.0
+gru,1,1,679,74,74,0.0

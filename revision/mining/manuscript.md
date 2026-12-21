@@ -1,0 +1,7 @@
+# Cost-sensitive learning and hard-negative mining
+
+We compared four TCN and GRU training variants from identical warm-start weights and with the same decision threshold. Hard negatives were identified exclusively among clean windows of the training partition, stratified by drive and displacement. The replay arms included extra negative examples while keeping the number of optimization steps fixed.
+
+Across the primary five-fold evaluations, standard training yielded 264 false-positive samples. Adding a smooth penalty for confident false positives reduced that count to 222. Hard-negative replay alone yielded 232, and the combination yielded 222. On newly drawn voltage perturbations, corresponding high-load sample recalls were 62.08%, 61.03%, 61.50%, and 61.21%. None of these fixed-threshold variants met the false-positive constraint in every split.
+
+The pre-specified primary operating rule exceeded the 1% false-positive limit in five evaluations. A stricter alternative retained pooled power recall of 84.06% and 89.49%, with maximum recorded false-positive rate 0.878%. It detected 4085/8381 changed high-load voltage samples compared with 3945/8381 for the previous conservative baseline. The paired cycle-bootstrap interval for the difference was +0.98 to +2.49 percentage points. A more sensitive hybrid achieved 74.18% pooled voltage recall but violated the false-positive constraint in 45 of 46 evaluations. The joint objective remains unmet. Perturbations were resampled on previously studied cycles and do not provide independent operational validation.

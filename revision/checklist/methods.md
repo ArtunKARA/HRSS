@@ -1,0 +1,25 @@
+# Experimental revision for EffiTrack
+
+## Input data and independence
+
+The [inIT dataset](https://www.kaggle.com/datasets/init-owl/high-storage-system-data-for-energy-optimization) supplies binary labels. We used the two anomalous recordings without reconstructing their labels. The standard recording contains 5,670 positive and 17,975 negative rows. The optimized recording contains 4,517 positive and 15,117 negative rows. Positive proportions of 23.98% and 23.01% describe these selected files. They cannot estimate the incidence of field failures. We inferred cycles from timestamp resets. The 106 and 115 contiguous positive intervals in 106 and 111 cycles, respectively, should not be interpreted as independently adjudicated failures. The original files lack verified event IDs, severity grades and adjudication records.
+
+## Protocol and results
+
+We assigned whole inferred cycles to five shuffled groups (seed 42), rotating one test group and one separate validation group. The other three groups supplied all fitted transformations and training observations. We chose the classification threshold maximizing validation F1 for each model and fold. We kept the natural class frequencies in validation and test data. No positives entered novelty-detector fitting. Their threshold selection still used labeled validation examples. We report unweighted fold means of pointwise metrics, including average precision and trapezoidal area under the precision–recall curve separately.
+
+A random-row reference shared 98–104 (standard) and 109–111 (optimized) positive intervals between training and test sets per fold. The proportion of test vectors with at least one identical training vector averaged 87.09% and 86.97%. With whole-cycle assignment both overlap measures were zero. Mean random-forest F1 changed from 0.932 to 0.423 and from 0.931 to 0.412. This comparison changes the split distribution. It does not isolate the causal effect of repeated vectors or identify the evaluation procedure in any other publication.
+
+The original six groups of three simultaneous sensor values did not represent six observations in time. The revised LSTM uses an 18-channel input at each of 16 consecutive steps ending at the prediction time. At cycle onset we left-pad with the first observed vector. We used 32 hidden units, Adam, a learning rate of 0.003, batches of 256 and 15 epochs. Mean F1 was 0.433 in standard mode and 0.356 in optimized mode. This result does not establish a consistent advantage over the instantaneous random forest.
+
+The primary comparison is limited to the 19 configurations in benchmark/means.csv. Earlier model-development rounds inspected these recordings. Fold isolation does not replace external validation. No claim of independent prospective generalization is made.
+
+## Resampling and diffusion
+
+The standard/optimized random forest achieved AP of 0.360/0.360 with unchanged data, 0.339/0.339 with random oversampling, 0.327/0.324 with five-neighbor SMOTE and 0.350/0.341 with resampling of observed positive intervals. The final replicated block may be truncated. This preserves observed sensor combinations within blocks. A row-based classifier does not exploit their temporal order. Interpolation across distinct positive intervals and the derived-feature consistency tests in revision/phase identify risks. Neither test proves the electrical feasibility of a raw observation. There is no verified calibrated current measurement in the 18-column schema.
+
+[Diffusion-TS, ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/b5b66077d016c037576cc56a82f97f66-Abstract-Conference.html) motivates a sequence-level generative alternative. It uses a transformer with a decomposed temporal representation for multivariate generation. A future HRSS evaluation would fit a generator separately within each outer training set, condition on mode and motion phase, retain event boundaries and compare against block replication at equal positive counts. Check unseen combinations, phase transitions and nearest-neighbor memorization using training references before evaluating AP and false alarms. With few verified events and no validated actuator constraints, we have no evidence that generated faults would be physically valid. No diffusion result is claimed.
+
+## Operational workload
+
+For anomaly score s, route s ≤ 0.2 to normal, 0.2 < s ≤ 0.8 to manual review and s > 0.8 to alarm. The two thresholds are configuration defaults. Their original optimization procedure is unknown. This routing policy is separate from the binary validation-F1 rule. Review load is the fraction routed to review. Reduction relative to reviewing all inputs is one minus this fraction. Archived RF replay yielded 42,854 reviews among 49,552 records (86.48% load, 13.52% reduction). The separate live log yielded 27,986 among 31,479 (88.90% load, 11.10% reduction). The previous 76.56% estimate uses a different binary workload assumption and should be removed from three-band claims. Neither replay measures staff time saved.

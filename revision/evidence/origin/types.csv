@@ -1,0 +1,13 @@
+mode,kind,intervals,positive,min_rows,max_rows
+optimized,Weg,13,423,12,140
+optimized,longer,15,1449,61,215
+optimized,multi,36,587,8,33
+optimized,power,16,447,7,63
+optimized,shorter,31,1521,4,175
+optimized,voltage,4,90,11,31
+standard,Weg,12,328,14,39
+standard,longer,15,2347,71,262
+standard,multi,23,400,4,33
+standard,power,17,508,7,63
+standard,shorter,33,1968,4,231
+standard,voltage,6,119,3,33

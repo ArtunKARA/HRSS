@@ -1,0 +1,6 @@
+mode,cycle,n,unique_sensor_rows,timestamp_prefix_matches,single_deletion_matches
+standard,21,53,1,[21],[]
+standard,53,232,68,[],[53]
+optimized,48,176,50,[],[48]
+optimized,53,156,46,[],[53]
+optimized,55,162,46,[],[55]

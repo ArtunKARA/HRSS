@@ -1,0 +1,3 @@
+# Ek başlangıç doğrulaması
+
+İlk 46 katı geçen fusion, 923181 tohumlu yeni 10 ayrımın birinde iki etikette de sınırı aştı. Orijinal rapor değişmedi. Tüm 56 ayrım geliştirme verisi olarak ele alınacak. Yeni etiket tabanlı seçim yapılmayacak. Güç skoru kendi doğrulama eşiğinin 1,5 katını aşıyorsa doğrudan kabul et. Diğer başlangıçlarda bir önceki birleşik alarmı iste. Karşılaştırmalar önceki iki ölçüm, gücün kendi eşiği, ray kanıtını koruma ve yalnız hareket dışı alarmların doğrulanması. Ayrıca eski üç onaylı kural. Tüm sonuçlar birlikte verilir. Her kural ayrımdan ve moddan bağımsız uygulanır. Kör dış doğrulama yok.

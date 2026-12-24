@@ -1,0 +1,5 @@
+# Güç deneyi
+
+Mevcut dual çıktıları ve bilinen hatalar üzerinden keşifsel takip. Ana seçenek grid. Tüm modlarda eğitim normalinde sadece tam sayı görülen güç kanallarında, mevcut ölçüm tam sayı değilse veri kalitesi uyarısı ekle. Karşılaştırmalar iki ardışık ihlal (confirm), son iki ihlalden sonra bir ölçüm daha tutma (bridge), yalnız önceki ölçüm (delay), ölçümler yuvarlandığında ek kanal kapalı (rounded). Önceki mixed_guard0.8 sistemine VEYA ile ekle. Sabit kurallar, test tabanlı kalibrasyon yok. Ayrı kontrol olarak yuvarlanmış sistemde güç skoru eşiğin yarısını art arda dört satır geçtiğinde de alarm üret (persistent). Sonuçlara göre eşik değişmez.
+
+Hedef her iki etikette 46/46 FPR < %1, optimize group1 ve block4 güç TP/pozitif > %80. Tam destek, temiz kontrol, grup F1 ve tekil güç sonuçları ayrıca raporlanır. Etiketler yalnız puanlama içindir. Yeni sentetik kontrol 810317 tohumuyla her iki modda son blok temiz çevrimlerinde her güç kanalı için 24 satırlık pencerede [0.65, 0.9] veya [1.1, 1.35] sürekli çarpan ve aynı değişimin yuvarlanmış sürümü. Ek kalite kanalını tek başına değerlendir. Bağımsız saha verisi yok.

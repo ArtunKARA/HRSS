@@ -1,0 +1,5 @@
+# Follow-up to the diffusion pilot
+
+Preserve original group splits and integer inputs. Pair DGOT 256 with 1280 and quantile TabDDPM 2048 with 4096 updates. Keep seed and sample count. Compare unchanged versus projected samples at both budgets. Project each drive triple and the complete HR-HL six-channel block onto the closest block among 32 globally nearest anomaly training rows in training-standardized space. Measure unsupported pairs, block support, full copies and correlation error. This constrains empirical support only.
+
+Train RF, LightGBM and XGBoost as before. Primary score is mean validation-thresholded test F1 across folds and tree classifiers per mode. Report AP, FPR, paired cycle bootstrap and all arms. For integration use only the matched group partitions, fixed guard0.8, mean of the three classifier probabilities, and add alarms only when the score strictly exceeds the maximum negative validation score. Report both paired labels. No threshold tuning on test. CPU fallback and GPU outputs are separate.

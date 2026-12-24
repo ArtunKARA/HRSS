@@ -1,0 +1,5 @@
+# Önceden belirlenen karşılaştırma
+
+Önceden incelenen çevrimlerde keşifsel takip. Birincil model joint güç ve hareket kararları, güncel hareket doğrulaması ve uyumsuz ray ölçümü (pair). İkincil seçenekler alarmı iki güncelleme taşıma, kuvvetli tek güncelleme, ardışık onay, hareketi doğrulamadan kullanma, yalnız güç, eski dual sistemine ekleme. Aynı kural tüm katlarda geçerli. HR/HL basamak katsayısını eğitim normalinde güç ve gerilime en iyi uyan adaydan öğren. Adaylar 1,643 civarındaki eğitim incelemesinden. Tam sayı çarpım kalıntısı uyumu ampirik bir hipotez. Mevcut ve geçmiş iki güncelleme kullanılır. Ölçüm kanalları girişte tam sayıya yuvarlanır. Alarm filtresinde yüksek skor, güncel hareket veya güçlü ray uyumsuzluğu aranır.
+
+Optimizasyon sonrası test eşik ayarı yapılmaz. Hipotezler önceki hataların keşfiyle geliştirildi. Tüm 46 ayrımda iki etikette FPR <%1, optimize group1, block4 ve standart block3 güç duyarlılığı >%80. Ayrı normal kontroller, tam özgün destek, grup F1 ve yeni sentetik kazanç, sapma ve kademeli değişim deneyi. Tohum 290431. Stres yalnız yeni ray bileşenini sınar.

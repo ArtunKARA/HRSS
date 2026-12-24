@@ -1,0 +1,3 @@
+# Ek deney
+
+Ondalıkları kullanmayan HR/HL detektörü. Eğitim normal çevrimlerinden her rayın ardışık farklı durumlarına %50–90 ve %110–150 kazançları uygula (10 puan aralık). Girişler hep tam sayıya yuvarlanır. Eğitim normalinde görülme, güç ve gerilim uyumluluğu, olası ters çarpımlar ve geçmiş iki durumu kullan. Negatifler ve sentetik örnekler eğitimden. Doğrulama normal çevrimlerinde skorun %99,95 yüzdeliği, ayrıca aynı doğrulama bölümündeki iki hedefin negatiflerinde aynı yüzdelik, üç sınırın maksimumu. Arşiv tabanına ekle. Testin normal kopyası yalnızca kontrol. Sabit deney, sonuç sonrası ayar yok.

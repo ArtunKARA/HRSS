@@ -1,0 +1,26 @@
+Hocam merhaba,
+
+EffiTrack revizyonundaki kodlama ve deney çalışmalarını tamamlayıp tüm çıktıları tek bir düzenli teslim paketinde (EffiTrack_Nihai_Teknik_Teslim_20261224.zip) ve güncellenmiş kontrol listesinde topladım. Özet durum aşağıdadır:
+
+1. Kontrol Listesi (34/39 Tamamlandı, 5/39 Kısmi):
+- Word kontrol listesinin işaretli kopyası (EffiTrack_CodePart_Revizyon_Checklist_Tamamlanan.docx) hem pakette hem ayrı dosya olarak hazırdır; özgün dosya değiştirilmemiştir.
+- Belgedeki "doğrulanamayan eksikler varsayımla doldurulmamalıdır" notu gereği dış veri sağlayıcı / arşiv dışı kayıt gerektiren 5 madde (1.2 etiket kaynağı tutanağı, 4.1–4.2 kalibre akım ve elektriksel tolerans kanıtı, 6.1 ilk 0,2/0,8 eşik seçim kaydı, 8.1 resmî Almanca bant sözlüğü) bilinçli olarak Kısmi bırakılmış, eldeki tüm ampirik kanıtlar ve sınırlar açıkça yazılmıştır.
+- Madde 4.4 (difüzyon araştırması) dahil 34 teknik madde eksiksiz tamamlanmıştır.
+
+2. Difüzyon, Türevlenebilir Fizik Kaybı ve Çok Tohumlu Sonuçlar (Hakem 3):
+- İlk pilottaki Diffusion-TS, DGOT ve Kantil TabDDPM koşularına ve önceki üretim sonrası sensör projeksiyonu denemesine ek olarak, RTX 5070 GPU üzerinde 3 bağımsız tohum x 10 çevrim-gruplu kat ile türevlenebilir fizik sensör kaybı (PhysicsSensorLoss) doğrudan DGOT ve Kantil TabDDPM eğitimine eklendi (120 GPU eğitimi, 360 RF/XGB/LGB değerlendirmesi; bağımsız verify.py ile 1e-12 hassasiyetinde doğrulandı).
+- Fiziksel tutarlılık: Fizik kayıplı DGOT, üretim sonrası kopyalama olmadan korelasyon hatasını %71,3 (0,2766 -> 0,0795), HR-HL ray korelasyon hatasını %79,0 (0,2761 -> 0,0581) ve güç-gerilim artık hatasını %69,1 (0,6439 -> 0,1989) düşürürken %100 benzersiz satır ve %0 kopyalama oranını korudu. Fizik kayıplı TabDDPM-Q ise eğitim içi fizik kaybını yarıya indirip (1,951 -> 0,460) çok tohumlu F1 standart sapmasını belirgin biçimde daralttı (±0,98 -> ±0,09 Standart; ±1,15 -> ±0,46 Optimize).
+- Çok tohumlu tekil sınıflandırma (5.000 eşleştirilmiş çevrim bootstrap): Optimize modda 4 difüzyon kolunun tamamı SMOTE'u anlamlı biçimde geçti (+1,09 ile +2,39 F1 puanı, %95 aralıklar sıfırın üstünde). Tekil tablosal FPR %53,7-%59,2 bandında kaldığı için tek başına alarm sistemi yerine mevcut guard0.8 üzerine entegrasyon sınandı.
+- Yalnızca doğrulama verisiyle (test görmeden) seçilen tek birleşik entegrasyon politikası (3 tohumlu fizik kayıplı TabDDPM-Q topluluğu + 3 sınıflandırıcı minimumu + 0,08 güvenlik payı), her iki modda ve her iki etiket düzeninde (özgün ve kaydırılmış) en yüksek kat FPR < %1,00 hedefini sağladı (Standart %0,466 / %0,605; Optimize %0,811 / %0,908, Optimize F1 %89,44 -> %89,64 ve %88,15 -> %88,40). Bununla birlikte Optimize F1 bootstrap aralığı sıfırı içerdiği, güç recall değişmediği ve aynı çevrimler daha önce incelendiği için metinde temkinli ve dürüst bir dil korundu.
+
+3. ZIP Paketinin İçeriği (EffiTrack_Nihai_Teknik_Teslim_20261224.zip):
+- 00_OZET_VE_TESLIM_REHBERI.md ve bu mesaj taslağı
+- 01_Checklist/: İşaretli Word listesi, güncel 39 maddelik tablo ve PDF düzeltme notları (paper_notes.md)
+- 02_Baseline_ve_Protokol/: P0 ayrım/sızıntı tabloları, 260 kat temel model kıyası, düzeltilmiş Tablo 8 ve Tablo 16
+- 03_Kafka_Spark_Yuk_Testi/: Yerel Kafka-Spark vs. Python yük testi sonuçları ve donanım özeti
+- 04_Difuzyon_ve_Fizik_Kaybi/: Türkçe rapor (README/METHODS), İngilizce makale & Hakem 3 metni (manuscript.md), 4 yayın tablosu (CSV/Markdown/LaTeX), doğrulama raporu (verify_report.json) ve önceki tur özetleri
+- 05_Grafikler/: Yeniden çizilmiş 7 yayın grafiği (PDF/SVG) ve karşılaştırma grafikleri
+- 06_Hakem_Yanitlari_ve_Makale_Metinleri/: Hakem yanıt taslakları ve makaleye doğrudan aktarılabilir İngilizce metinler
+- manifest.json: Tüm dosyaların SHA-256 doğrulama listesi
+
+Geri bildiriminiz olursa hızlıca güncelleyebilirim. Saygılarımla.

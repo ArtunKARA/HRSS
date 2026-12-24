@@ -1,0 +1,384 @@
+{
+  "package_name": "EffiTrack_Nihai_Teknik_Teslim_20261224",
+  "date": "2026-12-24",
+  "checklist_summary": {
+    "total": 39,
+    "completed": 34,
+    "partial_external_evidence": 5,
+    "partial_items": 5,
+    "orig_sha256": "4c976d75d4e6accd76c7d1f9e89c66a01f53f2dde587937960c77578fadaf994",
+    "checked_sha256": "48082d72c3c62037c3ac61dc61c12ccd0d8f12ea7466bd7d0542f341bf066700",
+    "checked_items": 34,
+    "partial_tags": [
+      "Gorev_02",
+      "Gorev_16",
+      "Gorev_17",
+      "Gorev_26",
+      "Gorev_35"
+    ]
+  },
+  "file_count": 72,
+  "total_uncompressed_bytes": 1245574,
+  "files": [
+    {
+      "path": "00_HOCAYA_MESAJ_TASLAGI.txt",
+      "bytes": 4084,
+      "sha256": "79a27f599c542555c64b8ec592d8c6b3f4981608ad9d7de1fe0663349af25e7a"
+    },
+    {
+      "path": "00_OZET_VE_TESLIM_REHBERI.md",
+      "bytes": 8307,
+      "sha256": "6352b4edfc00776d362374b4d8a79fe9e3ec9b22bb55702db8af7f2d7f0846ec"
+    },
+    {
+      "path": "01_Checklist/checklist_final.md",
+      "bytes": 14338,
+      "sha256": "24a6bd35b03afb0bbe7fb56161fd95036ddc9ff7fcdc1b5433d71167b1b05187"
+    },
+    {
+      "path": "01_Checklist/EffiTrack_CodePart_Revizyon_Checklist_Tamamlanan.docx",
+      "bytes": 30456,
+      "sha256": "48082d72c3c62037c3ac61dc61c12ccd0d8f12ea7466bd7d0542f341bf066700"
+    },
+    {
+      "path": "01_Checklist/paper_notes.md",
+      "bytes": 5351,
+      "sha256": "176e7241917b0d18fb81d71264ed09f326c65230d0fc97195aedff8ca81c1477"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/all_folds.csv",
+      "bytes": 70329,
+      "sha256": "830fc4402b84f39dd44c6fa45b7b95b15fe2aa2352ad4f6c1579f37a152a1333"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/comparison.csv",
+      "bytes": 13182,
+      "sha256": "ab69a351dd20f499568c0cd58cf88ffc25274d9c5f4f36ae7018717036564e25"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/intervals.csv",
+      "bytes": 18417,
+      "sha256": "c73c5a23c3f46a188fdf8e67b791717c8476f09b25416bd1f5cb7b74e27519f2"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/isolation.csv",
+      "bytes": 1499,
+      "sha256": "00f9f78c431681e52f1f188c8bd8a8f3c6f80c0bdb5719c72885e73f0c06d39b"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/methods.md",
+      "bytes": 5054,
+      "sha256": "db656875972b7eb0d515c40ddbd978f886545ba373b3bef93375db9dd85407c6"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/p0.csv",
+      "bytes": 983,
+      "sha256": "0ec4f62c4032ba946209cd3525065df7005ead82e2d9ce03268028a7521dc964"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/table16.csv",
+      "bytes": 2195,
+      "sha256": "514306dc3ceeaa7c391ef8243c046950666bccdfa771c87a258e9878cb097b93"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/table3.csv",
+      "bytes": 960,
+      "sha256": "0e4355a18d0fdd4e95c10cf9b4dc423ea620b4733b55e1317b923a6814c477fd"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/table8.csv",
+      "bytes": 168,
+      "sha256": "e30a323ad906ba7adf1e8c34768674ce43e09eb9e9c4010d5c665f66eee47e06"
+    },
+    {
+      "path": "02_Baseline_ve_Protokol/workload.csv",
+      "bytes": 186,
+      "sha256": "1662159be775030bacb728d36612bc74293f466c50c841ab8fc5cf5249bb07aa"
+    },
+    {
+      "path": "03_Kafka_Spark_Yuk_Testi/donanim_ve_yuk_testi_ozeti.md",
+      "bytes": 2699,
+      "sha256": "cac43153a559ce85d6b69a544762da6418dcf0bb94754a9431dda4d75a011454"
+    },
+    {
+      "path": "03_Kafka_Spark_Yuk_Testi/summary.csv",
+      "bytes": 619,
+      "sha256": "24ec970cd4c8f705bb7052b86d08d84d35eb7a312f4d733d599ebdb8f00be62e"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/manuscript.md",
+      "bytes": 24183,
+      "sha256": "10cb785efa3760d6383800694ca01b0e7472e10c7bdf8aa72a08abe8f94c35b3"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/METHODS.md",
+      "bytes": 9646,
+      "sha256": "5ab46b37d7856bf5671eb755267d78c5fbe1cf48ca7879973a8112665476ef24"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/onceki_turlar/diffusion_README.md",
+      "bytes": 7617,
+      "sha256": "9adb39c6a8dbe3c7511b7c9698be2e1c75c9d7750ef21708357e957fb98da568"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/onceki_turlar/physics_manuscript.md",
+      "bytes": 2395,
+      "sha256": "957396708245e3bdd6b6798a86cbb1b4ac8bda7ed3025654ac92c8681e0c0bdd"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/onceki_turlar/physics_README.md",
+      "bytes": 4441,
+      "sha256": "3feedf4ad07c243fbb0875a4a9858e6b5e3720b76103988b8b27514451322ced"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/protocol.md",
+      "bytes": 9144,
+      "sha256": "869a9810f316b0da16c8d699d11ecaab7662b90329c023ce245fea71213ee3cc"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/README.md",
+      "bytes": 14285,
+      "sha256": "13a8b803d58d30c5bfb7bf19580075f16ae9d37a744b4838a2df2a2bd9b8f7a6"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/reports/cascade_bootstrap.csv",
+      "bytes": 29254,
+      "sha256": "8ee1d1b60936ba46b9beb90c9d7d81351ff05de4043caf4e52dd9ff443d81137"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/reports/cascade_summary.csv",
+      "bytes": 61751,
+      "sha256": "da6d2167fe7a80149c6b5756192a113e8559256b7f6e88ff33fdc11c2526dd74"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/reports/quality_summary.csv",
+      "bytes": 20114,
+      "sha256": "1bdd1c47383a5c93d9ca438b79a60e21726e990190cf5011efc94c75b13d4472"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/reports/selected_policies.json",
+      "bytes": 35533,
+      "sha256": "9dd20c5e1d8ce7ffc95948ccdf66230854ecfc87aed70b2180e65d2058a8c791"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/reports/standalone_bootstrap.csv",
+      "bytes": 9900,
+      "sha256": "9fc1b48216245fdf30d84bfa2e12d2a333d76ad3009fd49d11098c5f518285ec"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/reports/standalone_summary.csv",
+      "bytes": 7380,
+      "sha256": "bd1e1272f43730c216761ff14fa34af6bde1aab6f92df4104bb3a2b3d23738ad"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table1_standalone_comparison.csv",
+      "bytes": 1544,
+      "sha256": "8ce72002529ec615cc4177eacdea274b8bfd7c0d0641277404a477a7c0d913f7"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table1_standalone_comparison.md",
+      "bytes": 1865,
+      "sha256": "65a849d33c3ef3a6d4e9e5f96fc323d44cb475fe622726f40ec1670c43421361"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table1_standalone_comparison.tex",
+      "bytes": 2282,
+      "sha256": "35fb7740a05d4f318b9a7fc3f46793de53400f454c52e4b6e00344ca86696d39"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table2_synthetic_quality.csv",
+      "bytes": 1274,
+      "sha256": "00584f5bb75f44d5b71f5dc1aafbb48a1858ed3a1e2855b0e656753b44646494"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table2_synthetic_quality.md",
+      "bytes": 1543,
+      "sha256": "9e9846ab0a8616c46a605e3eff6b2cf75ea0c1ecfed09f17957074acc7c72172"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table2_synthetic_quality.tex",
+      "bytes": 1910,
+      "sha256": "bd2af6ae8576b9b98981a601edc77281d00a3ed6fa734585eb512eaa902dd174"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table3_guard08_cascade.csv",
+      "bytes": 5975,
+      "sha256": "54e564ec92ea221ab5b4de8f633e3db406e64e76cff1ac603731fd38ab508433"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table3_guard08_cascade.md",
+      "bytes": 6914,
+      "sha256": "2cde28c27e511a2ce1755852dd6c26d9ffbec0e630e63d899dbd9c6d48a8eb63"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table3_guard08_cascade.tex",
+      "bytes": 7250,
+      "sha256": "6dff92f3df09d6a69595208bc338b22b989e5793742a1288890ee8f1a4e62b9e"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table4_multiseed_stability.csv",
+      "bytes": 954,
+      "sha256": "092892488be83c5af423d75551f3b4cff9b735b452e5b321cd06d5caeacc63dc"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table4_multiseed_stability.md",
+      "bytes": 1271,
+      "sha256": "930cf499d3bbca74c468cd6c720f174cd87e156733edd7de7ddf327121fdf143"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/tables/table4_multiseed_stability.tex",
+      "bytes": 1596,
+      "sha256": "8498947baaede2621768f86f1a72157e93e0a9e9bd73997e0eea5cc8887fe8b9"
+    },
+    {
+      "path": "04_Difuzyon_ve_Fizik_Kaybi/verification/verify_report.json",
+      "bytes": 6795,
+      "sha256": "2c95dd80ed36cc0da993417c9a1785d8a13625fc2432ea0ec06755228371b9a1"
+    },
+    {
+      "path": "05_Grafikler/baseline_comparison.pdf",
+      "bytes": 18933,
+      "sha256": "d38519ac17a7dcbee2f1a31465f9fdfc13cb0f4273ba313ba1d6d787c77a8161"
+    },
+    {
+      "path": "05_Grafikler/baseline_comparison.png",
+      "bytes": 74647,
+      "sha256": "4ce2805c94ee9d89a4a0a9b0595621c399031bc6978426b9bae3ed069d1053b1"
+    },
+    {
+      "path": "05_Grafikler/fig1.pdf",
+      "bytes": 35396,
+      "sha256": "c7c74350b8d44e125fa781eb4dff6e39da0d65c344eaf0cb07787ce68bb346ab"
+    },
+    {
+      "path": "05_Grafikler/fig1.svg",
+      "bytes": 46947,
+      "sha256": "05b446d50209a2c5a9e0a7b07b33ffe840fca393bdb2366b0c0739acea17d3ba"
+    },
+    {
+      "path": "05_Grafikler/fig2.pdf",
+      "bytes": 28339,
+      "sha256": "cf940865484286e5c549b3a4e694526907d0fd1919999ed44cd755c5a2847f8b"
+    },
+    {
+      "path": "05_Grafikler/fig2.svg",
+      "bytes": 36563,
+      "sha256": "52d234321417781101372806e7d76fdf56875c754776a17627904ea79a2aa0f6"
+    },
+    {
+      "path": "05_Grafikler/fig3.pdf",
+      "bytes": 22794,
+      "sha256": "cd0b025ad3a7ddc9badbb17577fd1ab5dabc5aba180a2ba9435674d8c946ca7e"
+    },
+    {
+      "path": "05_Grafikler/fig3.svg",
+      "bytes": 37530,
+      "sha256": "a87e9136b80a7fd9a75b28e771fe1e1a237eca5d73d7a5cb8f8385bbae33580b"
+    },
+    {
+      "path": "05_Grafikler/fig4.pdf",
+      "bytes": 30690,
+      "sha256": "caf52699dd774ce60df94039caaec94a16041c68b7546129f01c1830dc43079d"
+    },
+    {
+      "path": "05_Grafikler/fig4.svg",
+      "bytes": 38263,
+      "sha256": "2e549bc36186b84ed2a84d82bd4d7c179170725a6d4c2363230bdc677f36658b"
+    },
+    {
+      "path": "05_Grafikler/fig5.pdf",
+      "bytes": 16025,
+      "sha256": "e93b4bc2fe829388fa692ba9a376d84b5c17e769e8c12fc1d541948500d34b9a"
+    },
+    {
+      "path": "05_Grafikler/fig5.svg",
+      "bytes": 52443,
+      "sha256": "1425716e0b5b9346cfc7b135586de2330cb9b223329fdc8b9ad2a2dd6a865590"
+    },
+    {
+      "path": "05_Grafikler/fig6.pdf",
+      "bytes": 16640,
+      "sha256": "0636b5d6372d25adbe134677d25b4c8fdd512b038f1d252ec2c20169b14cf1fb"
+    },
+    {
+      "path": "05_Grafikler/fig6.svg",
+      "bytes": 51965,
+      "sha256": "e1572ac358a06f8d2716c85b8c1b915b60a8f71a1fefb38bf61068e81f583e3b"
+    },
+    {
+      "path": "05_Grafikler/fig7.pdf",
+      "bytes": 20504,
+      "sha256": "aefc78fa0f6ccab1423ceb0c48365e292c046d444c2bbea479a0334451f5e475"
+    },
+    {
+      "path": "05_Grafikler/fig7.svg",
+      "bytes": 35647,
+      "sha256": "7672d40d88c9003934dadf6637ec02992514f671f93ebb23adec29f7949670e7"
+    },
+    {
+      "path": "05_Grafikler/rails_comparison.pdf",
+      "bytes": 30516,
+      "sha256": "06a0034ea5cfbceb75bf726c3d49d16ee00106d79977100be1dafbabd2d5eb3b"
+    },
+    {
+      "path": "05_Grafikler/rails_comparison.png",
+      "bytes": 65094,
+      "sha256": "40c7f023ec8a8394a6e884dca4fc0d679277b748282039eedec8980790150581"
+    },
+    {
+      "path": "05_Grafikler/regression_comparison.pdf",
+      "bytes": 23268,
+      "sha256": "80d8618977a89bbae530a8db7b9ebdc2455b6f6badf30326ff6e8a466a2766a3"
+    },
+    {
+      "path": "05_Grafikler/regression_comparison.png",
+      "bytes": 60762,
+      "sha256": "2ba0a893fa238235235a81f137b43594bffb2f700c5e9117eb42574ee4599233"
+    },
+    {
+      "path": "06_Hakem_Yanitlari_ve_Makale_Metinleri/00_INDEKS.md",
+      "bytes": 1955,
+      "sha256": "db76086c70380b79e9de4e4b950c9be36b7f00139d1ae8ec82968124fa370b8c"
+    },
+    {
+      "path": "06_Hakem_Yanitlari_ve_Makale_Metinleri/checklist_methods.md",
+      "bytes": 5054,
+      "sha256": "db656875972b7eb0d515c40ddbd978f886545ba373b3bef93375db9dd85407c6"
+    },
+    {
+      "path": "06_Hakem_Yanitlari_ve_Makale_Metinleri/checklist_paper_notes.md",
+      "bytes": 5351,
+      "sha256": "176e7241917b0d18fb81d71264ed09f326c65230d0fc97195aedff8ca81c1477"
+    },
+    {
+      "path": "06_Hakem_Yanitlari_ve_Makale_Metinleri/dual_manuscript.md",
+      "bytes": 1580,
+      "sha256": "04bd992cfa28b408c66596b3262ceb7e2a888c4dce00f659c8382be1abc95d7f"
+    },
+    {
+      "path": "06_Hakem_Yanitlari_ve_Makale_Metinleri/evidence_provider.md",
+      "bytes": 1272,
+      "sha256": "5940f20ee2d780980549e938910afc2ef639aaec570dfdbd805268fdb4f18c1c"
+    },
+    {
+      "path": "06_Hakem_Yanitlari_ve_Makale_Metinleri/evidence_reviewer3.md",
+      "bytes": 1838,
+      "sha256": "112b88537feec25435f76a90454c2bf6373c629e778466705982aa7ee7f57d38"
+    },
+    {
+      "path": "06_Hakem_Yanitlari_ve_Makale_Metinleri/physics_loss_manuscript.md",
+      "bytes": 24183,
+      "sha256": "10cb785efa3760d6383800694ca01b0e7472e10c7bdf8aa72a08abe8f94c35b3"
+    },
+    {
+      "path": "06_Hakem_Yanitlari_ve_Makale_Metinleri/RESPONSE.md",
+      "bytes": 4530,
+      "sha256": "268e1007b45ee0808f6284016260750e61fd4a341ce05a09957115ae39aa8bfb"
+    },
+    {
+      "path": "06_Hakem_Yanitlari_ve_Makale_Metinleri/sensitivity_manuscript.md",
+      "bytes": 1202,
+      "sha256": "91d90189e35f1bc83d2437a4534995f2ebbe5ae3cd688147f841fae6b64ec3e5"
+    }
+  ]
+}

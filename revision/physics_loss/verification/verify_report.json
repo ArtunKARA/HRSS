@@ -1,0 +1,192 @@
+{
+  "status": "PASS",
+  "preservation": {
+    "git_head": "9c0fddcae8c79df0fa0536071bb6b6f3aedb6898",
+    "tracked_diff_empty": true,
+    "new_git_status_entries": [
+      "?? revision/physics_loss/"
+    ],
+    "preserved_files_verified": {
+      "revision/physics": 129,
+      "revision/diffusion": 1161,
+      "revision/dual": 107,
+      "revision/specialists": 51
+    },
+    "total_preserved_files_verified": 1448
+  },
+  "generators_and_quality": {
+    "n_generators_verified": 120,
+    "devices": [
+      "NVIDIA GeForce RTX 5070 Laptop GPU"
+    ],
+    "distinct_seeds_verified": true,
+    "base_vs_phys_distinct_verified": true,
+    "physics_loss_descent_32step": {
+      "dgot_base": {
+        "start_32_mean": 9.122538701444864,
+        "end_32_mean": 7.1532308845470345,
+        "all_dropped": false
+      },
+      "dgot_phys": {
+        "start_32_mean": 1.8111068428183594,
+        "end_32_mean": 0.29807686504597464,
+        "all_dropped": true
+      },
+      "tabddpm_base": {
+        "start_32_mean": 1.5536865833215416,
+        "end_32_mean": 0.8959594403393567,
+        "all_dropped": true
+      },
+      "tabddpm_phys": {
+        "start_32_mean": 1.9507451560658713,
+        "end_32_mean": 0.45998632363043723,
+        "all_dropped": true
+      }
+    },
+    "quality_folds_exact_match": true,
+    "prior_quality_folds_exact_match": true
+  },
+  "standalone_and_bootstrap": {
+    "n_multiseed_clf_fits_verified": 360,
+    "total_standalone_rows_verified": 480,
+    "standalone_bootstrap_rows_verified": 96,
+    "standalone_exact_match": true
+  },
+  "validation_and_cascade": {
+    "bruteforce_loco_checks_verified": 322,
+    "cascade_fold_rows_verified": 1080,
+    "cascade_bootstrap_rows_verified": 216,
+    "locked_unified_policy": "tabddpm_phys__ens + min_k1_m0.08_both",
+    "cascade_exact_match": true
+  },
+  "tables": {
+    "table_row_counts": {
+      "table1_standalone_comparison": 15,
+      "table2_synthetic_quality": 10,
+      "table3_guard08_cascade": 48,
+      "table4_multiseed_stability": 12
+    },
+    "tables_exact_match": true
+  },
+  "docs": {
+    "readme_exact_match": true,
+    "manuscript_exact_match": true,
+    "methods_exact_match": true
+  },
+  "prose_diagnostics": {
+    "all_10_folds": {
+      "dgot_base": {
+        "unseen_pair_pos": 0.8976175057081681,
+        "unseen_rails_pos": 1.0,
+        "pv_residual_mae_real": 0.22844021618366242,
+        "phys_loss_start": 9.122538701444865,
+        "phys_loss_end": 7.153230884547035,
+        "phys_loss_start_32": 9.122538701444865,
+        "phys_loss_end_32": 7.153230884547035
+      },
+      "dgot_phys": {
+        "unseen_pair_pos": 0.9277430772723436,
+        "unseen_rails_pos": 1.0,
+        "pv_residual_mae_real": 0.22844021618366242,
+        "phys_loss_start": 1.8111068428183597,
+        "phys_loss_end": 0.29807686504597464,
+        "phys_loss_start_32": 1.8111068428183597,
+        "phys_loss_end_32": 0.29807686504597464
+      },
+      "tabddpm_base": {
+        "unseen_pair_pos": 0.5657596459940054,
+        "unseen_rails_pos": 0.9499953083928304,
+        "pv_residual_mae_real": 0.22844021618366242,
+        "phys_loss_start": 1.645113327582677,
+        "phys_loss_end": 0.8776357667644819,
+        "phys_loss_start_32": 1.5536865833215419,
+        "phys_loss_end_32": 0.8959594403393568
+      },
+      "tabddpm_phys": {
+        "unseen_pair_pos": 0.5566376952844595,
+        "unseen_rails_pos": 0.9004932605556606,
+        "pv_residual_mae_real": 0.22844021618366242,
+        "phys_loss_start": 1.9507451560658715,
+        "phys_loss_end": 0.4599863236304373,
+        "phys_loss_start_32": 1.9507451560658715,
+        "phys_loss_end_32": 0.4599863236304373
+      }
+    },
+    "standard": {
+      "dgot_base": {
+        "unseen_pair_pos": 0.8844737356695753,
+        "unseen_rails_pos": 1.0,
+        "pv_residual_mae_real": 0.1925508677959442,
+        "phys_loss_start": 9.888460639367501,
+        "phys_loss_end": 5.120109114547571,
+        "phys_loss_start_32": 9.888460639367501,
+        "phys_loss_end_32": 5.120109114547571
+      },
+      "dgot_phys": {
+        "unseen_pair_pos": 0.9193857326491761,
+        "unseen_rails_pos": 1.0,
+        "pv_residual_mae_real": 0.1925508677959442,
+        "phys_loss_start": 1.9486542023718358,
+        "phys_loss_end": 0.30692099351435903,
+        "phys_loss_start_32": 1.9486542023718358,
+        "phys_loss_end_32": 0.30692099351435903
+      },
+      "tabddpm_base": {
+        "unseen_pair_pos": 0.5416332001357164,
+        "unseen_rails_pos": 0.9479160431694007,
+        "pv_residual_mae_real": 0.1925508677959442,
+        "phys_loss_start": 1.7947804676691692,
+        "phys_loss_end": 0.9755412164926529,
+        "phys_loss_start_32": 1.6822327133268118,
+        "phys_loss_end_32": 0.9927358419323961
+      },
+      "tabddpm_phys": {
+        "unseen_pair_pos": 0.5098612878649161,
+        "unseen_rails_pos": 0.8862174070609893,
+        "pv_residual_mae_real": 0.1925508677959442,
+        "phys_loss_start": 2.1249156879261135,
+        "phys_loss_end": 0.48364257828022045,
+        "phys_loss_start_32": 2.1249156879261135,
+        "phys_loss_end_32": 0.48364257828022045
+      }
+    },
+    "optimized": {
+      "dgot_base": {
+        "unseen_pair_pos": 0.9107612757467608,
+        "unseen_rails_pos": 1.0,
+        "pv_residual_mae_real": 0.2643295645713806,
+        "phys_loss_start": 8.356616763522227,
+        "phys_loss_end": 9.186352654546498,
+        "phys_loss_start_32": 8.356616763522227,
+        "phys_loss_end_32": 9.186352654546498
+      },
+      "dgot_phys": {
+        "unseen_pair_pos": 0.9361004218955111,
+        "unseen_rails_pos": 1.0,
+        "pv_residual_mae_real": 0.2643295645713806,
+        "phys_loss_start": 1.6735594832648832,
+        "phys_loss_end": 0.2892327365775903,
+        "phys_loss_start_32": 1.6735594832648832,
+        "phys_loss_end_32": 0.2892327365775903
+      },
+      "tabddpm_base": {
+        "unseen_pair_pos": 0.5898860918522943,
+        "unseen_rails_pos": 0.9520745736162602,
+        "pv_residual_mae_real": 0.2643295645713806,
+        "phys_loss_start": 1.495446187496185,
+        "phys_loss_end": 0.7797303170363108,
+        "phys_loss_start_32": 1.4251404533162713,
+        "phys_loss_end_32": 0.7991830387463171
+      },
+      "tabddpm_phys": {
+        "unseen_pair_pos": 0.6034141027040026,
+        "unseen_rails_pos": 0.9147691140503321,
+        "pv_residual_mae_real": 0.2643295645713806,
+        "phys_loss_start": 1.7765746242056288,
+        "phys_loss_end": 0.43633006898065413,
+        "phys_loss_start_32": 1.7765746242056288,
+        "phys_loss_end_32": 0.43633006898065413
+      }
+    }
+  }
+}

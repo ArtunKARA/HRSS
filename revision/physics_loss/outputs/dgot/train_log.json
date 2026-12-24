@@ -1,0 +1,36 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "torch_version": "2.9.1+cu128",
+  "total_seconds": 765.5310000000027,
+  "args": {
+    "variants": [
+      "dgot_base",
+      "dgot_phys"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "modes": [
+      "standard",
+      "optimized"
+    ],
+    "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "steps": 1280,
+    "phys_weight": 0.5,
+    "phys_mode": "both",
+    "phys_batch": 64,
+    "grad_clip": 10.0,
+    "no_cuda_graph": false,
+    "cpu": false,
+    "overwrite": false
+  },
+  "n_runs": 60
+}

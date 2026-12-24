@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Standalone tabular classifier performance (mean across 5 group folds and RF, XGBoost, LightGBM; multi-seed rows report mean $\pm$ SD across 3 seeds).}
+\label{tab:standalone_comparison}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & Seeds / Budget & Std F1 & Opt F1 & Std AP & Opt AP & Std FPR & Opt FPR \\
+\midrule
+No Augmentation & Fixed (CPU) & 41.97\% & 39.78\% & 35.78\% & 34.50\% & 58.54\% & 55.79\% \\
+Undersampling & 1 seed & 40.77\% & 40.09\% & 32.96\% & 34.39\% & 65.79\% & 58.35\% \\
+Oversampling & 1 seed & 41.49\% & 39.81\% & 35.13\% & 33.92\% & 64.85\% & 60.50\% \\
+Positive-Block Resampling & 1 seed & 41.56\% & 39.40\% & 36.50\% & 33.46\% & 61.71\% & 58.40\% \\
+SMOTE & 1 seed & 41.01\% & 38.58\% & 34.44\% & 32.87\% & 59.33\% & 56.49\% \\
+Diffusion-TS (rows) & 1 seed / 256 upd & 41.64\% & 38.66\% & 35.25\% & 35.94\% & 57.91\% & 56.62\% \\
+TabDDPM (raw, pilot) & 1 seed / 256 upd & 41.67\% & 39.64\% & 36.68\% & 36.26\% & 53.79\% & 56.12\% \\
+DGOT Baseline (prior GPU) & 1 seed / 1,280 upd & 41.88\% & 40.44\% & 35.03\% & 36.15\% & 62.66\% & 58.18\% \\
+DGOT Post-hoc Projected (prior GPU) & 1 seed / 1,280 upd & 41.62\% & 39.59\% & 34.74\% & 35.38\% & 58.92\% & 54.72\% \\
+TabDDPM-Q Baseline (prior GPU) & 1 seed / 4,096 upd & 41.86\% & 40.72\% & 38.83\% & 37.22\% & 55.58\% & 52.86\% \\
+TabDDPM-Q Post-hoc Projected (prior GPU) & 1 seed / 4,096 upd & 41.78\% & 39.81\% & 37.55\% & 35.34\% & 53.50\% & 55.50\% \\
+DGOT Baseline (multi-seed GPU) & 3 seeds / 1,280 upd & 41.55 $\pm$ 0.13\% & 39.87 $\pm$ 0.31\% & 35.53 $\pm$ 0.39\% & 35.72 $\pm$ 0.23\% & 59.24 $\pm$ 0.96\% & 57.15 $\pm$ 1.17\% \\
+DGOT Physics-Loss (multi-seed GPU) & 3 seeds / 1,280 upd & 41.99 $\pm$ 0.17\% & 39.71 $\pm$ 0.44\% & 35.45 $\pm$ 1.20\% & 35.36 $\pm$ 0.14\% & 58.42 $\pm$ 0.48\% & 58.69 $\pm$ 0.32\% \\
+TabDDPM-Q Baseline (multi-seed GPU) & 3 seeds / 4,096 upd & 41.91 $\pm$ 0.98\% & 40.74 $\pm$ 1.15\% & 37.99 $\pm$ 1.00\% & 37.41 $\pm$ 0.40\% & 54.14 $\pm$ 1.61\% & 53.71 $\pm$ 2.67\% \\
+TabDDPM-Q Physics-Loss (multi-seed GPU) & 3 seeds / 4,096 upd & 41.46 $\pm$ 0.09\% & 40.50 $\pm$ 0.46\% & 38.60 $\pm$ 0.31\% & 37.35 $\pm$ 0.88\% & 55.95 $\pm$ 1.07\% & 55.62 $\pm$ 3.95\% \\
+\bottomrule
+\end{tabular}
+\end{table}

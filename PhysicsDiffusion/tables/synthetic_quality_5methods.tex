@@ -1,0 +1,44 @@
+% Compact 5-method expansion of Table 13 (point estimates across 3 seeds x 10 group folds)
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Synthetic positive-sample quality across five augmentation methods (mean over 3 independent seeds and 10 cycle-grouped folds; $\Delta$ denotes relative change for continuous errors and percentage-point change for rates relative to each unconstrained baseline).}
+\label{tab:physics_quality}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Metric & SMOTE & DGOT & DGOT-Phys & DGOT $\Delta$ & TabDDPM-Q & TabDDPM-Q-Phys & TabDDPM-Q $\Delta$ \\
+\midrule
+Correlation MAE & 0.0070 & 0.2766 & 0.0795 & $-71.3\%$ & 0.2623 & 0.2817 & $+7.4\%$ \\
+HR--HL correlation MAE & 0.0076 & 0.2761 & 0.0581 & $-79.0\%$ & 0.1921 & 0.2071 & $+7.8\%$ \\
+Power--voltage residual MAE & 0.2250 & 0.6439 & 0.1989 & $-69.1\%$ & 1.1072 & 1.1873 & $+7.2\%$ \\
+Unique samples & 58.27\% & 100.00\% & 100.00\% & -- & 96.40\% & 93.69\% & $-2.72$ pp \\
+Exact positive-sample copies & 51.96\% & 0.00\% & 0.00\% & -- & 0.00\% & 0.00\% & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Full multi-seed Mean +/- SD table across all 9 quality metrics (3 seeds x 10 group folds)
+\begin{table*}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Multi-seed synthetic positive-sample quality across five augmentation methods (mean $\pm$ SD across 3 independent random seeds of 10-fold averages; real training-positive power--voltage residual MAE is $0.2284$).}
+\label{tab:physics_quality_full}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Metric & SMOTE & DGOT & DGOT-Phys & DGOT $\Delta$ & TabDDPM-Q & TabDDPM-Q-Phys & TabDDPM-Q $\Delta$ \\
+\midrule
+Correlation MAE & 0.0070 $\pm$ 0.0007 & 0.2766 $\pm$ 0.0161 & 0.0795 $\pm$ 0.0088 & $-71.3\%$ & 0.2623 $\pm$ 0.0080 & 0.2817 $\pm$ 0.0152 & $+7.4\%$ \\
+HR--HL correlation MAE & 0.0076 $\pm$ 0.0012 & 0.2761 $\pm$ 0.0104 & 0.0581 $\pm$ 0.0069 & $-79.0\%$ & 0.1921 $\pm$ 0.0154 & 0.2071 $\pm$ 0.0333 & $+7.8\%$ \\
+Power--voltage residual MAE & 0.2250 $\pm$ 0.0004 & 0.6439 $\pm$ 0.0262 & 0.1989 $\pm$ 0.0115 & $-69.1\%$ & 1.1072 $\pm$ 0.0130 & 1.1873 $\pm$ 0.1994 & $+7.2\%$ \\
+Unique samples & 58.27 $\pm$ 0.27\% & 100.00 $\pm$ 0.00\% & 100.00 $\pm$ 0.00\% & -- & 96.40 $\pm$ 1.05\% & 93.69 $\pm$ 2.00\% & $-2.72$ pp \\
+Exact positive-sample copies & 51.96 $\pm$ 0.27\% & 0.00 $\pm$ 0.00\% & 0.00 $\pm$ 0.00\% & -- & 0.00 $\pm$ 0.00\% & 0.00 $\pm$ 0.00\% & -- \\
+\midrule
+Power--voltage manifold distance & 0.0079 $\pm$ 0.0001 & 0.1502 $\pm$ 0.0126 & 0.0442 $\pm$ 0.0022 & $-70.6\%$ & 0.2849 $\pm$ 0.0175 & 0.3089 $\pm$ 0.0666 & $+8.4\%$ \\
+Marginal Wasserstein distance & 0.0040 $\pm$ 0.0004 & 0.2045 $\pm$ 0.0025 & 0.0773 $\pm$ 0.0021 & $-62.2\%$ & 0.1676 $\pm$ 0.0090 & 0.1869 $\pm$ 0.0156 & $+11.6\%$ \\
+Unseen P--V pairs (pos.) & 28.14 $\pm$ 0.20\% & 89.76 $\pm$ 1.86\% & 92.77 $\pm$ 0.42\% & $+3.01$ pp & 56.58 $\pm$ 2.64\% & 55.66 $\pm$ 4.54\% & $-0.91$ pp \\
+Unseen HR--HL rail blocks (pos.) & 45.02 $\pm$ 0.34\% & 100.00 $\pm$ 0.00\% & 100.00 $\pm$ 0.00\% & -- & 95.00 $\pm$ 0.68\% & 90.05 $\pm$ 4.12\% & $-4.95$ pp \\
+\bottomrule
+\end{tabular}
+\end{table*}

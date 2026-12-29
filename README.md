@@ -1,8 +1,8 @@
 # EffiTrack
 
-EffiTrack is a data-centric anomaly detection and evaluation framework for high-rack storage system (HRSS) sensor data. The project combines Apache Spark based preprocessing, classical machine learning, deep learning, transformer-style models, and a Spark/Kafka live anomaly detection path.
+EffiTrack is a data-centric anomaly detection and evaluation framework for high-rack storage system (HRSS) sensor data. The project combines Apache Spark preprocessing, classical machine learning, deep learning, transformer-style models, cycle-grouped evaluation, differentiable physics-informed diffusion augmentation (`DGOT-Phys`), and a Spark/Kafka live anomaly detection path.
 
-The repository package intentionally excludes the LaTeX manuscript/report sources and generated paper PDFs. It contains the runnable project code, datasets, configuration files, selected result summaries, and the model artifact needed by the live Random Forest Kafka pipeline.
+This repository contains the runnable project code, datasets, configuration files, result summaries, and the model artifact needed by the live Random Forest Kafka pipeline.
 
 ## Project Structure
 
@@ -17,24 +17,29 @@ SparkKafkaStreaming/
   Spark/Kafka producer-consumer flow and saved Random Forest pipeline artifact
 Visualization/
   Python visualization scripts and generated plot images
+CycleEvaluation/
+  Cycle-grouped evaluation protocol, 10-model benchmark, temporal comparators,
+  streaming trade-off plots, and isolated local Kafka-Spark vs. Python load test
+PhysicsDiffusion/
+  Differentiable physics-informed diffusion augmentation (DGOT-Phys, TabDDPM-Q-Phys),
+  multi-seed SMOTE/diffusion synthetic quality audits, and generative augmentation baselines
 ```
 
 ## Main Capabilities
 
 - HRSS anomaly dataset preparation with Scala/Spark.
-- Class balancing with undersampling and SMOTE.
-- Classical ML evaluation: Logistic Regression, Random Forest, SVM, Decision Tree, KNN, Naive Bayes.
-- Non-classical evaluation: CNN, RNN, LSTM, GRU, Autoencoder, Transformer variants, CNN-LSTM hybrid.
-- Publication-oriented metric exports in CSV and Excel workbook formats.
-- Live Random Forest anomaly routing with Spark Streaming and Kafka.
-- Visualization scripts for correlation, distributions, time-series anomaly views, pair plots, and power components.
+- Class balancing with undersampling, SMOTE, and differentiable physics-informed diffusion (`DGOT-Phys`, `TabDDPM-Q-Phys`).
+- Classical ML evaluation: Logistic Regression, Random Forest, SVM, Decision Tree, KNN, Naive Bayes, XGBoost, LightGBM, CatBoost.
+- Non-classical and temporal evaluation: CNN, RNN, LSTM, GRU, Autoencoder, Transformer variants, CNN-LSTM hybrid, and cycle-grouped cross-validation.
+- Publication-oriented metric exports in CSV, Markdown, LaTeX, and Excel workbook formats.
+- Live Random Forest anomaly routing with Spark Streaming and Kafka, plus isolated local throughput load testing.
+- Visualization scripts for correlation, distributions, time-series anomaly views, pair plots, power components, and architecture diagrams.
 
 ## Requirements
 
 - Java and sbt for the Scala/Spark modules.
-- Scala `2.11.8`.
-- Apache Spark `2.3.1` dependencies are declared in each `build.sbt`.
-- Python `3.10` to `3.12` for the main experiment runner.
+- Scala `2.11.8` and Apache Spark `2.3.1` dependencies are declared in each `build.sbt`.
+- Python `3.10` to `3.12` for the experiment, evaluation, and diffusion modules.
 - Kafka and ZooKeeper for the live streaming workflow.
 
 Install Python dependencies from the repository root:
@@ -43,6 +48,7 @@ Install Python dependencies from the repository root:
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r ModelandPerformanceAnalysis/requirements.txt
+python -m pip install -r CycleEvaluation/requirements.txt
 ```
 
 On Windows PowerShell:
@@ -51,6 +57,7 @@ On Windows PowerShell:
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r ModelandPerformanceAnalysis\requirements.txt
+python -m pip install -r CycleEvaluation\requirements.txt
 ```
 
 ## Dataset Source
@@ -122,7 +129,7 @@ ModelandPerformanceAnalysis\scripts\run\run_live_bv_kafka_suite.cmd
 
 ## Included Results
 
-Selected result artifacts are included to document the latest project state without committing large intermediate logs:
+Selected result artifacts are included to document the benchmark outputs without committing bulk intermediate logs:
 
 - `ModelandPerformanceAnalysis/results/summaries/`
 - `ModelandPerformanceAnalysis/results/tables/`
@@ -130,6 +137,23 @@ Selected result artifacts are included to document the latest project state with
 - `ModelandPerformanceAnalysis/results/bv_suite/BV_BigData_Test_Suite.xlsx`
 - `ModelandPerformanceAnalysis/results/bv_suite/bv_bigdata_suite_results.json`
 - `SparkKafkaStreaming/results/live_metrics/live_kafka_metrics_20260503-124414.jsonl`
+- `CycleEvaluation/results/` and `CycleEvaluation/load_test/results/` (cycle-grouped splits, 10-model comparison, local load test)
+- `PhysicsDiffusion/results/`, `PhysicsDiffusion/tables/`, `PhysicsDiffusion/baselines/results/`, and `PhysicsDiffusion/figures/` (multi-seed `DGOT-Phys`, `TabDDPM-Q-Phys`, and `SMOTE` quality/classification tables and architecture diagram)
+
+## Paper Reproducibility Map (Tables 1–25)
+
+| Paper Reference | Description | Script(s) | Output Artifact(s) |
+|---|---|---|---|
+| **Tables 2–3** | HRSS dataset schema and archived class distributions (Raw, Undersampling, SMOTE) | `DatasetAndPreprocessing/`, `CycleEvaluation/protocol_audit.py` | `Data/HRSS_*.csv`, `CycleEvaluation/results/class_counts.csv` |
+| **Table 4 & Section 4.6.2** | Local Kafka–Spark vs. single-process Python load-testing environment and throughput (100 / 500 / 2,000 rec/s) | `CycleEvaluation/load_test/load_test.py`, `CycleEvaluation/load_test/LoadProbe.java` | `CycleEvaluation/load_test/results/summary.csv` |
+| **Tables 5–7, 10, 14, 16** | Initial cross-family benchmark (Classical ML, Deep Learning, Hybrid, Transformer) | `ModelandPerformanceAnalysis/src/main/python/run_experiments.py` | `ModelandPerformanceAnalysis/results/summaries/formal_data_driven_v2_summary_all.csv` |
+| **Table 8** | Deployment Spark ML Random Forest pipeline configuration and export | `SparkKafkaStreaming/src/main/scala/spark/RandomForestModelExport.scala` | `SparkKafkaStreaming/model_artifacts/random_forest_smote_standard_pipeline/` |
+| **Table 9 & Sections 3.1 / 4.1** | Process-level standard vs. optimized indicators and contiguous anomaly intervals (106 / 115) | `CycleEvaluation/audit.py`, `CycleEvaluation/protocol_audit.py` | `Data/HRSS_anomalous_*.csv`, `CycleEvaluation/results/intervals.csv` |
+| **Section 3.2.4, Tables 11–13** | Multi-seed differentiable physics-informed diffusion (`DGOT-Phys`, `TabDDPM-Q-Phys`) vs. `SMOTE`, `Diffusion-TS`, `DGOT`, and `TabDDPM-Q` (3 seeds × 10 cycle-grouped folds) | `PhysicsDiffusion/baselines/sources.py`, `PhysicsDiffusion/baselines/compare.py`, `PhysicsDiffusion/{train_dgot,train_tabddpm,eval_dgot,eval_tabddpm,eval_smote_quality,generate_tables}.py` | `PhysicsDiffusion/tables/augmentation_comparison.csv`, `synthetic_quality_full.csv`, `synthetic_quality_5methods.csv`, `multiseed_stability.csv` |
+| **Section 4.4 & Table 15** | Cycle-grouped vs. random-row split isolation (~87% feature overlap) and 10-model cycle-grouped benchmark (RF, XGBoost, LightGBM, CatBoost, 16×18 LSTM, Transformer Encoder, IF, OCSVM, LOF, AE) | `CycleEvaluation/experiment.py`, `CycleEvaluation/{benchmark,networks,summarize}.py` | `CycleEvaluation/results/split_summary.csv`, `isolation.csv`, `model_comparison.csv` |
+| **Tables 17–25 & Figs. 4–6** | Binary review reduction, Kafka–Spark live replay (31,479 records), big-data parameter sweeps, and three-band threshold calibration | `SparkKafkaStreaming/`, `ModelandPerformanceAnalysis/scripts/run/run_bv_full_suite.py`, `CycleEvaluation/plotting.py` | `SparkKafkaStreaming/results/live_metrics/live_kafka_metrics_20260503-124414.jsonl`, `ModelandPerformanceAnalysis/results/bv_suite/bv_bigdata_suite_results.json`, `CycleEvaluation/results/{binary_review_reduction,threshold_sweep}.csv` |
+
+See [CycleEvaluation/README.md](CycleEvaluation/README.md) and [PhysicsDiffusion/README.md](PhysicsDiffusion/README.md) for commands to reproduce the cycle-grouped evaluation, local streaming load test, and `DGOT-Phys` experiments.
 
 Key project findings represented by these files:
 
@@ -138,13 +162,12 @@ Key project findings represented by these files:
 - The strongest operational models are CPU-friendly classical ML models, which lowers deployment complexity compared with GPU-heavy alternatives.
 - The benchmark suite preserves classical ML cross-validation and repeated hold-out evaluation for deep, transformer, and hybrid models.
 
-## GitHub Packaging Notes
+## Packaging Notes
 
-This package is prepared for code-focused publication. It does not include:
+This repository is structured for reproducible code-focused distribution and excludes:
 
-- LaTeX manuscript/report sources.
-- Generated manuscript PDFs.
+- LaTeX manuscript sources and compiled PDFs.
 - IDE metadata.
 - sbt `target/` build outputs.
 - Spark warehouse folders.
-- Bulk experiment logs and temporary probe outputs.
+- Bulk intermediate logs and raw generator `.npz` checkpoints.

@@ -1,10 +1,10 @@
 param(
-    [string]$PythonBin = "C:\Users\Artun\anaconda3\envs\pyspark_env\python.exe"
+    [string]$PythonBin = $(if ($env:PYTHON_BIN) { $env:PYTHON_BIN } else { "python" })
 )
 
 $ErrorActionPreference = "Stop"
 
-if (-not (Test-Path $PythonBin)) {
+if (-not (Test-Path $PythonBin) -and -not (Get-Command $PythonBin -ErrorAction SilentlyContinue)) {
     throw "Python interpreter not found: $PythonBin"
 }
 

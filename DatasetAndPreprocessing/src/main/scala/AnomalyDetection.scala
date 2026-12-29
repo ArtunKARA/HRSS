@@ -11,8 +11,8 @@ object AnomalyDetection {
       .getOrCreate()
 
     // CSV dosyalarının yolları
-    val standardDataPath = "C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\HRSS_normal_standard.csv"
-    val optimizedDataPath = "C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\HRSS_normal_optimized.csv"
+    val standardDataPath = "Data/HRSS_normal_standard.csv"
+    val optimizedDataPath = "Data/HRSS_normal_optimized.csv"
 
     // Veri yükleme
     val standardDF = spark.read
@@ -63,11 +63,11 @@ object AnomalyDetection {
     // Sonuçları kaydetme
     updatedStandardDF.write
       .option("header", "true")
-      .csv("C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\Annotated_HRSS_normal_standard.csv")
+      .csv("Data/Annotated_HRSS_normal_standard.csv")
 
     updatedOptimizedDF.write
       .option("header", "true")
-      .csv("C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\Annotated_HRSS_normal_optimized.csv")
+      .csv("Data/Annotated_HRSS_normal_optimized.csv")
 
     // SparkSession durdur
     spark.stop()

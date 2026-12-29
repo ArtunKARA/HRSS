@@ -25,6 +25,7 @@ report/
 
 # Python local environments and caches
 .venv/
+.venv-*/
 venv/
 env/
 __pycache__/

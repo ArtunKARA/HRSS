@@ -13,7 +13,7 @@ object Undersampling {
 
     try {
       // Load the dataset
-      val filePath = "C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\HRSS_anomalous_standard.csv"
+      val filePath = "Data/HRSS_anomalous_standard.csv"
       val data = spark.read.option("header", "true").option("inferSchema", "true").csv(filePath)
 
       println("Dataset successfully loaded. Sample rows:")
@@ -74,7 +74,7 @@ object Undersampling {
       balancedDF.groupBy(classColumn).count().show()
 
       // Define the output file path
-      val outputFilePath = "C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\Balanced_HRSS.csv"
+      val outputFilePath = "Data/Balanced_HRSS.csv"
 
       // Save the balanced dataset as a single CSV file
       balancedDF.coalesce(1) // Coalesce into a single partition

@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Veri setini okuma 
-file_path = 'C:/Users/Artun/Desktop/Dosyalar/github_repos/DataFluxAI/Data/HRSS_anomalous_standard.csv'  # Dosyanızın tam yolunu buraya yazın
+file_path = 'Data/HRSS_anomalous_standard.csv'  # Dosyanızın tam yolunu buraya yazın
 dataset = pd.read_csv(file_path)
 
 # Labels sütununun dağılımını görselleştirme

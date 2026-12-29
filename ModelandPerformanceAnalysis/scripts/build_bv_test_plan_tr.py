@@ -173,7 +173,7 @@ def build_workbook() -> Workbook:
         ["Mevcut topoloji", "Spark ayari local[*]; mevcut repo gercek multi-node dagitik kurulum degil, tek host uzerinde cok cekirdekli calisma durumunda."],
         ["Nasil kullanilir", "Sari hucreler test sirasinda doldurulacak alanlardir. Gri hucreler referans not veya repo/makale tabanli baslangic degerleridir."],
         ["Ana sayfalar", "Adim_Bazli_Test_Akisi = hangi adimda ne verilecek; Yuk_ve_Durum_Senaryolari = load/fault testleri; KPI_ve_Log_Alanlari = ne loglanacak; Makale_Eksik_Olcumler = kapatilmasi gereken aciklar."],
-        ["Kaynak 1", "WaterLog GitHub README: https://github.com/SedaBalta/WaterLog-Cybersecurity-aware-Log-Management-System-for-Water-Critical-Infrastructures"],
+        ["Kaynak 1", "WaterLog Reference Architecture (Applied Soft Computing, 2024)"],
         ["Kaynak 2", "ScienceDirect abstract: https://www.sciencedirect.com/science/article/pii/S1568494624013875"],
     ]
     add_rows(ws, note_rows)

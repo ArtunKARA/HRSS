@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 # File paths
-optimized_data_path = 'C:/Users/Artun/Desktop/Dosyalar/github_repos/EffiTrack/Data/HRSS_anomalous_optimized.csv'
-standard_data_path = 'C:/Users/Artun/Desktop/Dosyalar/github_repos/EffiTrack/Data/HRSS_anomalous_standard.csv'
+optimized_data_path = 'Data/HRSS_anomalous_optimized.csv'
+standard_data_path = 'Data/HRSS_anomalous_standard.csv'
 
 # Load datasets
 standard_data = pd.read_csv(standard_data_path)

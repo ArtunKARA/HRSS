@@ -3,7 +3,7 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 # Veri setini yükleme
-file_path = 'C:/Users/Artun/Desktop/Dosyalar/github_repos/EffiTrack/Data/HRSS_anomalous_optimized.csv'
+file_path = 'Data/HRSS_anomalous_optimized.csv'
 data = pd.read_csv(file_path)
 
 # Sayısal sütunları seçme

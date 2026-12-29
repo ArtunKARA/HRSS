@@ -12,8 +12,8 @@ object OutlierDetection {
     import spark.implicits._
 
     // Veri setlerini yükleme
-    val optimizedDataPath = "C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\HRSS_normal_optimized.csv"
-    val standardDataPath = "C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\HRSS_normal_standard.csv"
+    val optimizedDataPath = "Data/HRSS_normal_optimized.csv"
+    val standardDataPath = "Data/HRSS_normal_standard.csv"
 
     val optimizedDF = spark.read
       .option("header", "true")
@@ -54,7 +54,7 @@ object OutlierDetection {
 
     cleanedOptimizedDF.write
       .option("header", "true")
-      .csv("C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\Cleaned_HRSS_normal_optimized.csv")
+      .csv("Data/Cleaned_HRSS_normal_optimized.csv")
 
     // HRSS_normal_standard için işlemler
     val standardColumns = standardDF.columns.filter(c => c != "Timestamp" && c != "Labels")
@@ -67,7 +67,7 @@ object OutlierDetection {
 
     cleanedStandardDF.write
       .option("header", "true")
-      .csv("C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\Cleaned_HRSS_normal_standard.csv")
+      .csv("Data/Cleaned_HRSS_normal_standard.csv")
 
     spark.stop()
   }

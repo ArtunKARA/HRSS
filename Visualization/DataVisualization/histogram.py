@@ -2,8 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Veri setlerini yükleme
-standard_data_path = 'C:/Users/Artun/Desktop/Dosyalar/github_repos/EffiTrack/Data/HRSS_anomalous_standard.csv'
-optimized_data_path = 'C:/Users/Artun/Desktop/Dosyalar/github_repos/EffiTrack/Data/HRSS_anomalous_optimized.csv'
+standard_data_path = 'Data/HRSS_anomalous_standard.csv'
+optimized_data_path = 'Data/HRSS_anomalous_optimized.csv'
 
 standard_data = pd.read_csv(standard_data_path)
 optimized_data = pd.read_csv(optimized_data_path)

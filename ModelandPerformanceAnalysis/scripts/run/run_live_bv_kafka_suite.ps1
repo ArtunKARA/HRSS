@@ -129,10 +129,11 @@ function Compile-ScalaSources([string]$RepoRoot, [string]$JavaHome, [string]$Spa
     $javaExe = Join-Path $JavaHome 'bin\java.exe'
     $ivyJars = Join-Path $env:USERPROFILE '.ivy2\jars\*'
 
+    $condaPrefix = Get-EnvOrDefault 'CONDA_PREFIX' ''
     $pysparkCandidates = @(
         (Get-EnvOrDefault 'PYSPARK_JARS_DIR' ''),
-        'C:\Users\Artun\anaconda3\Lib\site-packages\pyspark\jars',
-        'C:\Users\artun\anaconda3\Lib\site-packages\pyspark\jars'
+        $(if ($condaPrefix) { Join-Path $condaPrefix 'Lib\site-packages\pyspark\jars' } else { '' }),
+        (Join-Path $SparkHome 'jars')
     ) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
 
     $pysparkJarDir = $pysparkCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
@@ -350,7 +351,16 @@ function Stop-ProcessTree($Process) {
 $RepoRoot = Get-RepoRoot
 Set-Location $RepoRoot
 
-$JavaHome = Get-EnvOrDefault 'JAVA_HOME' 'C:\Program Files\Java\jdk1.8.0_202'
+$JavaHome = Get-EnvOrDefault 'JAVA_HOME' ''
+if ([string]::IsNullOrWhiteSpace($JavaHome)) {
+    $javaCmd = Get-Command java -ErrorAction SilentlyContinue
+    if ($javaCmd -and $javaCmd.Source) {
+        $JavaHome = Split-Path -Parent (Split-Path -Parent $javaCmd.Source)
+    }
+}
+if ([string]::IsNullOrWhiteSpace($JavaHome)) {
+    Fail 'JAVA_HOME is not set and java was not found on PATH.'
+}
 $SparkHome = Get-EnvOrDefault 'SPARK_HOME' 'C:\spark'
 $PythonExe = Resolve-PythonExecutable (Get-EnvOrDefault 'PYSPARK_PYTHON' 'python') 'worker'
 $DriverPythonExe = Resolve-PythonExecutable (Get-EnvOrDefault 'PYSPARK_DRIVER_PYTHON' $PythonExe) 'driver'

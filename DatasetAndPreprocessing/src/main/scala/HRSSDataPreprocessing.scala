@@ -12,7 +12,7 @@ object HRSSDataPreprocessing {
     val dataset = spark.read
       .option("header", "true")
       .option("inferSchema", "true")
-      .csv("C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\DataFluxAI\\Data/HRSS_anomalous_standard.csv")
+      .csv("Data/HRSS_anomalous_standard.csv")
 
     // Veri analizi
     dataset.printSchema()

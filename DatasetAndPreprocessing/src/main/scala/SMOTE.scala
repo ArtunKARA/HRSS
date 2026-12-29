@@ -13,7 +13,7 @@ object SMOTE {
 
     import spark.implicits._
 
-    val filePath = "C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\HRSS_anomalous_standard.csv"
+    val filePath = "Data/HRSS_anomalous_standard.csv"
     val df = spark.read
       .option("header", "true")
       .option("inferSchema", "true")
@@ -85,7 +85,7 @@ object SMOTE {
 
       balancedDF.show(5)
       balancedDF.coalesce(1).write.option("header", "true")
-        .csv("C:\\Users\\Artun\\Desktop\\Dosyalar\\github_repos\\EffiTrack\\Data\\Balanced_HRSS_SMOTE.csv")
+        .csv("Data/Balanced_HRSS_SMOTE.csv")
 
       println("Dengelenmiş veri seti başarıyla kaydedildi.")
     } else {
